@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1a0509" />
+<title>عندك مفاجأة من قلبي 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; overflow-x:hidden; width:100%; min-height:100%; }
+  body {
+    font-family:'Tajawal', sans-serif;
+    color:#ffe4ec;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,61,138,0.12), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(255,61,138,0.10), transparent 50%),
+      linear-gradient(180deg, #1a0509 0%, #240811 50%, #1a0509 100%);
+    min-height:100dvh;
+  }
+  ::selection { background: rgba(255,61,138,.35); color:#fff; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,61,138,.4); border-radius:10px; }
+  .font-display { font-family:'Aref Ruqaa', serif; }
+  .stage {
+    min-height:100dvh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:56px 24px 120px; text-align:center; gap:22px; position:relative;
+    perspective:1400px; width:100%;
+  }
+  .stage.hidden { display:none; }
+  .flip-in { animation: flipIn .75s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes flipIn { from { transform:rotateY(78deg) scale(.9); opacity:0; } to { transform:rotateY(0) scale(1); opacity:1; } }
+  .reveal { opacity:0; transform:translateY(16px) scale(.97); animation: revealIn .55s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes revealIn { to { opacity:1; transform:translateY(0) scale(1); } }
+  .text-glow { text-shadow:0 0 18px rgba(255,61,138,.55), 0 0 40px rgba(255,61,138,.25); }
+  h1.title { font-size:32px; font-weight:700; line-height:1.25; margin:0; }
+  .eyebrow { color:#ff8fc0; font-size:15px; font-weight:500; margin:0; }
+  .subtitle { color:rgba(255,214,232,.8); font-size:17px; margin:0; }
+  .btn {
+    font-family:'Tajawal', sans-serif; font-weight:700; color:#fff; border:none; cursor:pointer;
+    background:linear-gradient(to left,#ff3d8a,#ff5fa0);
+    padding:15px 34px; border-radius:999px; font-size:17px;
+    box-shadow:0 0 20px rgba(255,61,138,.55), 0 0 60px rgba(255,61,138,.25);
+    transition:transform .15s ease;
+  }
+  .btn:active { transform:scale(.94); }
+  .glass-card {
+    background:rgba(47,12,23,.55); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,214,232,.14); border-radius:28px;
+    box-shadow:0 0 0 1px rgba(255,61,138,.25), 0 0 30px rgba(255,61,138,.18);
+    padding:24px; width:100%; max-width:380px;
+  }
+  .gift-wrap { position:relative; width:200px; height:200px; margin:0 auto; cursor:pointer; }
+  .gift-wrap svg { width:100%; height:100%; filter:drop-shadow(0 0 25px rgba(255,61,138,.35)); }
+  .lid { transform-origin:110px 100px; transition:transform .7s ease, opacity .7s ease; }
+  .bow { transform-origin:110px 95px; transition:transform .4s ease, opacity .4s ease; }
+  .gift-wrap.opened .lid { transform:rotateX(0) translateY(-55px) scale(.9); opacity:.15; }
+  .gift-wrap.opened .bow { transform:scale(0); opacity:0; }
+  .glow-pulse { animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:.4; transform:scale(1);} 50%{opacity:.6; transform:scale(1.12);} }
+  .float { animation:float 4s ease-in-out infinite; display:inline-block; }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(0);} 50%{transform:translateY(-14px) rotate(3deg);} }
+  .gallery { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .ph-photo {
+    aspect-ratio:1/1; border-radius:16px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    font-size:26px; border:1px solid rgba(255,214,232,.14); cursor:pointer; background:rgba(47,12,23,.55);
+    box-shadow:0 0 0 1px rgba(255,61,138,.2), 0 0 20px rgba(255,61,138,.12);
+  }
+  .ph-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .memory-row { display:flex; align-items:center; gap:16px; text-align:right; }
+  .memory-row .emoji { font-size:28px; flex-shrink:0; }
+  .counter-box { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .divider { width:40px; height:1px; background:rgba(255,61,138,.3); margin:8px 0; }
+  .love-reply { animation:pulseSoft 1.4s ease-in-out infinite; }
+  @keyframes pulseSoft { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+  #particles { position:fixed; inset:0; z-index:60; pointer-events:none; overflow:hidden; }
+  .particle { position:absolute; bottom:0; opacity:0; }
+  @keyframes rise { 0%{transform:translateY(0) rotate(0); opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{transform:translateY(-110vh) rotate(var(--rot)); opacity:0;} }
+  .letter-line { font-size:17px; line-height:1.8; color:rgba(255,228,236,.95); margin:0; }
+
+  /* Lightbox */
+  #lightbox { position:fixed; inset:0; z-index:70; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:16px; }
+  #lightbox.show { display:flex; }
+  #lightbox img { max-height:80vh; max-width:100%; border-radius:16px; box-shadow:0 0 0 1px rgba(255,61,138,.3), 0 0 30px rgba(255,61,138,.2); object-fit:contain; }
+  .lb-btn { position:absolute; width:42px; height:42px; border-radius:50%; background:rgba(47,12,23,.7); border:1px solid rgba(255,214,232,.2); color:#ffe4ec; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:18px; }
+  #lbClose { top:20px; left:20px; }
+  #lbPrev { top:50%; right:16px; transform:translateY(-50%); }
+  #lbNext { top:50%; left:16px; transform:translateY(-50%); }
+
+  /* Music player */
+  #musicPlayer { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:40; width:calc(100% - 32px); max-width:360px; }
+  #musicPlayer.minimized .mp-full { display:none; }
+  #musicPlayer:not(.minimized) .mp-mini { display:none; }
+  .mp-full { display:flex; align-items:center; gap:12px; }
+  .mp-play { flex-shrink:0; width:40px; height:40px; border-radius:50%; background:rgba(255,61,138,.9); border:none; color:#fff; cursor:pointer; box-shadow:0 0 20px rgba(255,61,138,.55); font-size:15px; display:flex; align-items:center; justify-content:center; }
+  .mp-info { flex:1; min-width:0; text-align:right; }
+  .mp-title { font-size:12px; color:rgba(255,214,232,.9); margin:0 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mp-bar { position:relative; height:6px; border-radius:99px; background:rgba(255,255,255,.1); cursor:pointer; overflow:hidden; }
+  .mp-bar-fill { position:absolute; inset-block:0; right:0; border-radius:99px; background:linear-gradient(to left,#ff3d8a,#ff8fc0); width:0%; }
+  .mp-time { display:flex; justify-content:space-between; font-size:10px; color:rgba(255,214,232,.6); margin-top:4px; direction:ltr; }
+  .mp-min-btn { flex-shrink:0; background:none; border:none; color:rgba(255,214,232,.6); cursor:pointer; font-size:14px; }
+  .mp-mini-btn { width:48px; height:48px; border-radius:50%; margin-inline-start:auto; display:flex; align-items:center; justify-content:center; background:rgba(47,12,23,.55); backdrop-filter:blur(18px); border:1px solid rgba(255,214,232,.14); box-shadow:0 0 0 1px rgba(255,61,138,.25), 0 0 30px rgba(255,61,138,.18); color:#ff8fc0; font-size:18px; cursor:pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- STAGE 1: START -->
+<section class="stage flip-in" id="stage-start">
+  <span class="float reveal" style="font-size:48px; animation-delay:.05s">🌸</span>
+  <h1 class="title font-display text-glow reveal" style="animation-delay:.2s">عندك مفاجأة<br/>من قلبي 🌸</h1>
+  <p class="subtitle reveal" style="animation-delay:.4s">دوسي على الزرار وشوفي إيه جوا 🎁</p>
+  <button class="btn reveal" style="animation-delay:.55s" onclick="unlockAudio(); goTo('stage-gift1', true)">افتحي المفاجأة ✨</button>
+</section>
+
+<!-- STAGE 2: GIFT 1 -->
+<section class="stage hidden" id="stage-gift1">
+  <p class="eyebrow reveal">الهدية الأولى 🎀</p>
+  <h1 class="title font-display text-glow reveal" style="animation-delay:.1s">قصة حبنا 💕</h1>
+
+  <div class="gift-wrap glow-pulse" id="box1" onclick="openBox('box1','content1','openBtn1')">
+    <svg viewBox="0 0 220 220">
+      <rect x="35" y="100" width="150" height="95" rx="14" fill="#2f0c17" stroke="#ff8fc0" stroke-width="2"/>
+      <rect x="98" y="100" width="24" height="95" fill="#ffd6e8" opacity="0.85"/>
+      <g class="bow"><path d="M110 95 C 90 60, 40 65, 55 90 C 70 105, 100 98, 110 95 Z" fill="#ff3d8a"/><path d="M110 95 C 130 60, 180 65, 165 90 C 150 105, 120 98, 110 95 Z" fill="#ff3d8a"/><circle cx="110" cy="95" r="9" fill="#ffd6e8"/></g>
+      <g class="lid"><rect x="28" y="82" width="164" height="26" rx="10" fill="#ff3d8a" stroke="#ff8fc0" stroke-width="2"/></g>
+    </svg>
+  </div>
+  <button class="btn" id="openBtn1" onclick="openBox('box1','content1','openBtn1')">افتحي الهدية 🎀</button>
+
+  <div id="content1" style="display:none; width:100%; max-width:380px; flex-direction:column; gap:20px;">
+    <div class="glass-card counter-box reveal">
+      <p class="font-display" style="font-size:20px; margin:0;">بنحب بعض من ❤️</p>
+      <p style="color:#ff8fc0; font-size:18px; font-weight:700; margin:0;">28 سبتمبر 2025</p>
+      <div class="divider"></div>
+      <p style="color:rgba(255,214,232,.8); font-size:14px; margin:0;">بقالنا مع بعض ⏳</p>
+      <p class="font-display text-glow" style="color:#ff3d8a; font-size:24px; font-weight:700; margin:0;" id="durationOut"></p>
+    </div>
+    <div class="reveal" style="animation-delay:.15s">
+      <p class="font-display" style="font-size:20px; margin:0 0 4px;">إنتي بالنسبالي 🌙</p>
+      <p style="color:rgba(255,214,232,.8); font-size:16px; margin:0;">كل حاجة في الدنيا ⭐</p>
+    </div>
+    <div class="reveal" style="animation-delay:.3s">
+      <p class="font-display" style="color:#ff8fc0; font-size:20px; margin:0 0 14px;">صورنا مع بعض 📸</p>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+    <button class="btn reveal" style="animation-delay:.45s" onclick="goTo('stage-gift2', true)">الهدية الجاية 🎁</button>
+  </div>
+</section>
+
+<!-- STAGE 3: GIFT 2 -->
+<section class="stage hidden" id="stage-gift2">
+  <p class="eyebrow reveal">الهدية الثانية 🎀</p>
+  <h1 class="title font-display text-glow reveal" style="animation-delay:.1s">ذكرياتنا مع بعض ✨</h1>
+
+  <div class="gift-wrap glow-pulse" id="box2" onclick="openBox('box2','content2','openBtn2')">
+    <svg viewBox="0 0 220 220">
+      <rect x="35" y="100" width="150" height="95" rx="14" fill="#2f0c17" stroke="#ff8fc0" stroke-width="2"/>
+      <rect x="98" y="100" width="24" height="95" fill="#ffd6e8" opacity="0.85"/>
+      <g class="bow"><path d="M110 95 C 90 60, 40 65, 55 90 C 70 105, 100 98, 110 95 Z" fill="#ff3d8a"/><path d="M110 95 C 130 60, 180 65, 165 90 C 150 105, 120 98, 110 95 Z" fill="#ff3d8a"/><circle cx="110" cy="95" r="9" fill="#ffd6e8"/></g>
+      <g class="lid"><rect x="28" y="82" width="164" height="26" rx="10" fill="#ff3d8a" stroke="#ff8fc0" stroke-width="2"/></g>
+    </svg>
+  </div>
+  <button class="btn" id="openBtn2" onclick="openBox('box2','content2','openBtn2')">افتحي الهدية 🎁</button>
+
+  <div id="content2" style="display:none; width:100%; max-width:380px; flex-direction:column; gap:14px;">
+    <div class="glass-card memory-row reveal"><span class="emoji">😤</span><p class="font-display" style="font-size:18px; margin:0;">اتخانقنا</p></div>
+    <div class="glass-card memory-row reveal" style="animation-delay:.15s"><span class="emoji">❤️‍🩹</span><div><p class="font-display" style="font-size:18px; margin:0;">خرجنا مع بعض</p><p style="color:#ff8fc0; font-size:14px; margin:2px 0 0;">ولا مرة</p></div></div>
+    <div class="glass-card memory-row reveal" style="animation-delay:.3s"><span class="emoji">🎂</span><div><p class="font-display" style="font-size:18px; margin:0;">عيد ميلادها</p><p style="color:#ff8fc0; font-size:14px; margin:2px 0 0;">2/1/2009</p></div></div>
+    <button class="btn reveal" style="animation-delay:.45s" onclick="goTo('stage-gift3', true)">الهدية الأخيرة ←</button>
+  </div>
+</section>
+
+<!-- STAGE 4: GIFT 3 INTRO -->
+<section class="stage hidden" id="stage-gift3">
+  <p class="eyebrow reveal">الهدية الأخيرة 🎁</p>
+  <h1 class="title font-display text-glow reveal" style="animation-delay:.1s">جواب ليكي من قلبي 💌</h1>
+  <span class="float reveal" style="font-size:44px; animation-delay:.2s">🌸</span>
+  <div class="gift-wrap glow-pulse" id="box3" onclick="openFinal()">
+    <svg viewBox="0 0 220 220">
+      <rect x="35" y="100" width="150" height="95" rx="14" fill="#2f0c17" stroke="#ff8fc0" stroke-width="2"/>
+      <rect x="98" y="100" width="24" height="95" fill="#ffd6e8" opacity="0.85"/>
+      <g class="bow"><path d="M110 95 C 90 60, 40 65, 55 90 C 70 105, 100 98, 110 95 Z" fill="#ff3d8a"/><path d="M110 95 C 130 60, 180 65, 165 90 C 150 105, 120 98, 110 95 Z" fill="#ff3d8a"/><circle cx="110" cy="95" r="9" fill="#ffd6e8"/></g>
+      <g class="lid"><rect x="28" y="82" width="164" height="26" rx="10" fill="#ff3d8a" stroke="#ff8fc0" stroke-width="2"/></g>
+    </svg>
+  </div>
+  <button class="btn" onclick="openFinal()">افتحي الهدية 🎁</button>
+</section>
+
+<!-- STAGE 5: FINAL -->
+<section class="stage hidden" id="stage-final">
+  <p class="reveal" style="color:#ff8fc0; font-size:15px; display:flex; align-items:center; gap:8px;"><span style="font-size:20px;">❤️</span>الهدية الأخيرة 💌</p>
+  <h1 class="title font-display text-glow reveal" style="animation-delay:.15s">جواب ليكي من قلبي 🌸</h1>
+
+  <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;" id="letterBox"></div>
+
+  <div id="loveArea" class="reveal" style="animation-delay:2.2s">
+    <button class="btn" id="loveBtn" onclick="confirmLove()">بحبك 💖✨</button>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <button class="lb-btn" id="lbClose" onclick="closeLightbox(event)">✕</button>
+  <button class="lb-btn" id="lbPrev" onclick="lbNav(event,-1)">›</button>
+  <img id="lbImg" src="" alt="صورة" onclick="event.stopPropagation()" />
+  <button class="lb-btn" id="lbNext" onclick="lbNav(event,1)">‹</button>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div id="musicPlayer">
+  <div class="mp-full glass-card" style="padding:10px 14px;">
+    <button class="mp-play" id="mpPlay" onclick="toggleAudio()">▶</button>
+    <div class="mp-info">
+      <p class="mp-title">رامي صبري</p>
+      <div class="mp-bar" id="mpBar" onclick="seekAudio(event)">
+        <div class="mp-bar-fill" id="mpFill"></div>
+      </div>
+      <div class="mp-time"><span id="mpCur">0:00</span><span id="mpDur">0:00</span></div>
+    </div>
+    <button class="mp-min-btn" onclick="toggleMinimize(true)">︿</button>
+  </div>
+  <button class="mp-mini-btn mp-mini" onclick="toggleMinimize(false)">♪</button>
+</div>
+
+<audio id="audioEl" src="assets/audio/song.mp3" loop preload="auto"></audio>
+
+<script>
+/* ===================== duration counter ===================== */
+function calcDuration() {
+  const from = new Date(2025, 8, 28);
+  const to = new Date();
+  let years = to.getFullYear() - from.getFullYear();
+  let months = to.getMonth() - from.getMonth();
+  let days = to.getDate() - from.getDate();
+  if (days < 0) { months -= 1; const prevMonth = new Date(to.getFullYear(), to.getMonth(), 0); days += prevMonth.getDate(); }
+  if (months < 0) { years -= 1; months += 12; }
+  const unit = (v, s, d, p) => v===0?null:v===1?s:v===2?d:(v>=3&&v<=10)?`${v} ${p}`:`${v} ${s}`;
+  const parts = [];
+  if (years>0) parts.push(unit(years,'سنة','سنتين','سنين'));
+  if (months>0) parts.push(unit(months,'شهر','شهرين','شهور'));
+  if (days>0 || parts.length===0) parts.push(unit(days,'يوم','يومين','أيام'));
+  if (parts.length===1) return parts[0];
+  if (parts.length===2) return parts[0]+' و'+parts[1];
+  return parts[0]+'، '+parts[1]+' و'+parts[2];
+}
+document.getElementById('durationOut').textContent = calcDuration();
+
+/* ===================== gallery (auto-detect local photos) ===================== */
+const galleryGrid = document.getElementById('galleryGrid');
+const galleryUrls = [];
+for (let i = 1; i <= 8; i++) {
+  const url = `assets/images/photo-${i}.jpg`;
+  const wrap = document.createElement('div');
+  wrap.className = 'ph-photo reveal';
+  wrap.style.animationDelay = (i * 0.06) + 's';
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.alt = 'صورتنا ' + i;
+  img.src = url;
+  img.onerror = function () {
+    wrap.innerHTML = '<span style="font-size:24px;">💗</span>';
+    wrap.onclick = null;
+  };
+  img.onload = function () {
+    galleryUrls.push(url);
+    wrap.onclick = () => openLightbox(url);
+  };
+  wrap.appendChild(img);
+  galleryGrid.appendChild(wrap);
+}
+
+/* ===================== lightbox ===================== */
+let lbIndex = 0;
+function openLightbox(url) {
+  lbIndex = galleryUrls.indexOf(url);
+  document.getElementById('lbImg').src = url;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('lightbox').classList.remove('show');
+}
+function lbNav(e, dir) {
+  e.stopPropagation();
+  if (!galleryUrls.length) return;
+  lbIndex = (lbIndex + dir + galleryUrls.length) % galleryUrls.length;
+  document.getElementById('lbImg').src = galleryUrls[lbIndex];
+}
+
+/* ===================== celebration particles ===================== */
+function burst(big) {
+  const wrap = document.getElementById('particles');
+  const count = big ? 30 : 18;
+  const colors = ['#ff3d8a','#ff8fc0','#ffd6e8','#ffffff'];
+  for (let i=0;i<count;i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const isHeart = Math.random() > 0.35;
+    const size = isHeart ? (14+Math.random()*18) : (6+Math.random()*8);
+    const left = Math.random()*94+2;
+    const delay = Math.random()*0.4;
+    const duration = 1.4+Math.random()*1.2;
+    const rot = (Math.random()*360-180)+'deg';
+    el.style.left = left+'%';
+    el.style.setProperty('--rot', rot);
+    el.style.animation = `rise ${duration}s ease-out ${delay}s forwards`;
+    if (isHeart) {
+      const c1 = colors[Math.floor(Math.random()*colors.length)];
+      el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 32 29" style="filter:drop-shadow(0 0 6px ${c1})"><path fill="${c1}" d="M16 29S3 20.65 3 11.8C3 7.14 6.4 4 10.5 4c2.5 0 4.6 1.3 5.5 3.2C16.9 5.3 19 4 21.5 4 25.6 4 29 7.14 29 11.8 29 20.65 16 29 16 29z"/></svg>`;
+    } else {
+      el.style.width = size+'px'; el.style.height = size+'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.borderRadius = Math.random()>0.5 ? '2px':'50%';
+    }
+    wrap.appendChild(el);
+    setTimeout(()=>el.remove(), (duration+delay)*1000+100);
+  }
+}
+
+/* ===================== stage navigation ===================== */
+function goTo(id, withBurst) {
+  if (withBurst) burst(true);
+  setTimeout(() => {
+    document.querySelectorAll('.stage').forEach(s => s.classList.add('hidden'));
+    const next = document.getElementById(id);
+    next.classList.remove('hidden');
+    next.classList.remove('flip-in'); void next.offsetWidth; next.classList.add('flip-in');
+  }, 260);
+}
+
+function openBox(boxId, contentId, btnId) {
+  const box = document.getElementById(boxId);
+  if (box.classList.contains('opened')) return;
+  box.classList.add('opened');
+  burst(true);
+  setTimeout(() => {
+    document.getElementById(contentId).style.display = 'flex';
+    document.getElementById(btnId).style.display = 'none';
+  }, 300);
+}
+
+function openFinal() {
+  goTo('stage-final', true);
+  setTimeout(buildLetter, 700);
+}
+
+const letterLines = [
+  'أجمل واحدة دخلت حياتي 💕',
+  'لما بشوفك بحس إن الوقت يقف..',
+  'وإن الدنيا كلها بتضحك معايا 🌸',
+  'مش عارف أقولك بالكلام قد إيه بحبك،',
+  'بس أعرفي إن كل صباح بصحى',
+  'أول حاجة بفكر فيها إنتي ☀️',
+  'إنتي مش بس حبيبتي..',
+  'إنتي اللحظات الحلوة',
+  'والضحكة اللي بتدفا قلبي 🌙',
+  'وعد مني إني هفضل جنبك',
+  'وهفضلك دايمًا تحسي',
+  'إنك أسعد بنت في الدنيا 👑'
+];
+function buildLetter() {
+  const box = document.getElementById('letterBox');
+  if (box.childElementCount) return;
+  letterLines.forEach((line, i) => {
+    const p = document.createElement('p');
+    p.className = 'letter-line reveal';
+    p.style.animationDelay = (i*0.14)+'s';
+    p.textContent = line;
+    box.appendChild(p);
+  });
+}
+
+function confirmLove() {
+  burst(true);
+  const area = document.getElementById('loveArea');
+  setTimeout(() => {
+    area.innerHTML = `
+      <p class="font-display text-glow love-reply" style="color:#ff3d8a; font-size:26px; font-weight:700; margin:0 0 8px;">وأنا كمان بحبك ❤️</p>
+      <div style="font-size:24px; display:flex; gap:8px; justify-content:center;">
+        <span class="float">💗</span><span class="float" style="animation-delay:.3s">💕</span><span class="float" style="animation-delay:.6s">💗</span>
+      </div>`;
+  }, 900);
+}
+
+/* ===================== music player ===================== */
+const audioEl = document.getElementById('audioEl');
+const mpPlay = document.getElementById('mpPlay');
+const mpFill = document.getElementById('mpFill');
+const mpCur = document.getElementById('mpCur');
+const mpDur = document.getElementById('mpDur');
+
+function fmt(s) {
+  if (!isFinite(s) || s < 0) return '0:00';
+  const m = Math.floor(s/60); const sec = Math.floor(s%60).toString().padStart(2,'0');
+  return `${m}:${sec}`;
+}
+audioEl.addEventListener('timeupdate', () => {
+  mpCur.textContent = fmt(audioEl.currentTime);
+  mpFill.style.width = audioEl.duration ? ((audioEl.currentTime/audioEl.duration)*100)+'%' : '0%';
+});
+audioEl.addEventListener('loadedmetadata', () => { mpDur.textContent = fmt(audioEl.duration); });
+audioEl.addEventListener('play', () => { mpPlay.textContent = '❚❚'; });
+audioEl.addEventListener('pause', () => { mpPlay.textContent = '▶'; });
+
+function toggleAudio() {
+  if (audioEl.paused) audioEl.play().catch(()=>{});
+  else audioEl.pause();
+}
+function seekAudio(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const ratio = Math.min(Math.max(x/rect.width,0),1);
+  if (audioEl.duration) audioEl.currentTime = ratio*audioEl.duration;
+}
+function toggleMinimize(min) {
+  document.getElementById('musicPlayer').classList.toggle('minimized', min);
+}
+function unlockAudio() {
+  if (audioEl.paused) audioEl.play().catch(()=>{});
+}
+// try autoplay on load; if blocked, unlockAudio() runs on first tap anywhere
+audioEl.play().catch(()=>{});
+window.addEventListener('pointerdown', unlockAudio, { once: true });
+</script>
+</body>
+</html>
